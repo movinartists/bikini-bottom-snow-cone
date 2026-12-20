@@ -377,12 +377,12 @@ img, svg, canvas { display: block; max-width: 100%; }
 }
 
 .disc-left {
-  width: 332px;
-  height: 332px;
+  width: 340px;
+  height: 340px;
   background: var(--gold);
   color: var(--bg);
-  padding: 36px;
-  margin-right: -68px;
+  padding: 32px 58px 32px 26px;
+  margin-right: -46px;
   z-index: 2;
   box-shadow: 0 24px 60px rgba(255, 184, 28, 0.22);
   transform: translate3d(calc(var(--mx) * 0.28), calc(var(--my) * 0.22), 0);
@@ -396,7 +396,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 .disc-arrow-badge {
   position: absolute;
   top: 28px;
-  right: 34px;
+  left: 34px;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -514,13 +514,13 @@ img, svg, canvas { display: block; max-width: 100%; }
 
 /* Right Disc: Crimson / Purple Graphic Disc + Floating Pill CTA */
 .disc-right {
-  width: 332px;
-  height: 332px;
+  width: 340px;
+  height: 340px;
   background:
     radial-gradient(circle at 28% 24%, var(--crimson) 0%, #8f1f36 48%, var(--purple) 100%);
   color: var(--cream);
-  padding: 36px;
-  margin-left: -68px;
+  padding: 32px 26px 32px 58px;
+  margin-left: -46px;
   z-index: 2;
   box-shadow: 0 24px 60px rgba(154, 47, 181, 0.32);
   transform: translate3d(calc(var(--mx) * 0.28), calc(var(--my) * 0.22), 0);
@@ -2140,9 +2140,10 @@ img, svg, canvas { display: block; max-width: 100%; }
   }
   .disc-left {
     margin-right: 0;
-    margin-bottom: -36px;
-    width: 290px;
-    height: 290px;
+    margin-bottom: -32px;
+    width: 294px;
+    height: 294px;
+    padding: 28px;
   }
   .disc-center {
     width: 320px;
@@ -2152,9 +2153,10 @@ img, svg, canvas { display: block; max-width: 100%; }
   .disc-center-crest { width: 112px; height: 112px; }
   .disc-right {
     margin-left: 0;
-    margin-top: -36px;
-    width: 290px;
-    height: 290px;
+    margin-top: -32px;
+    width: 294px;
+    height: 294px;
+    padding: 28px;
   }
 
   .split-cards-grid,
