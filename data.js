@@ -498,3 +498,85 @@ export const RI_DIRECTORY = [
     links: [
       { label: "SoundBetter", url: "https://www.soundbetter.com/profiles/21400-matt-lombardi" },
     ],
+  },
+  {
+    id: "joseph-productions",
+    name: "Joseph Productions",
+    primaryRole: "Beatmaker / Producer",
+    categories: ["Beatmakers & Producers", "Mixing & Mastering", "Hip-Hop / R&B"],
+    city: "Providence",
+    locationLabel: "Providence, RI (by appointment)",
+    lat: 41.8322,
+    lng: -71.4255,
+    specialties: ["Music Production", "Keyboardist", "Mixing", "Mastering"],
+    summary:
+      "Providence-based mixing and mastering music producer and keyboard player focused on punchy, speaker-ready productions for independent artists.",
+    links: [
+      { label: "SoundBetter", url: "https://www.soundbetter.com/profiles/95641-joseph-productions" },
+    ],
+  },
+  {
+    id: "kenzie-richey",
+    name: "Kenzie Richey",
+    primaryRole: "Mixing & Mastering",
+    categories: ["Mixing & Mastering", "Beatmakers & Producers"],
+    city: "Providence",
+    locationLabel: "Providence, RI (by appointment)",
+    lat: 41.8165,
+    lng: -71.4045,
+    specialties: ["Mixing", "Mastering", "MIDI & Synthesis", "DAW Production"],
+    summary:
+      "Providence audio engineer with a degree in Commercial Music & Audio Production, offering mixing, mastering, and synth/MIDI production across genres.",
+    links: [
+      { label: "SoundBetter", url: "https://www.soundbetter.com/profiles/489246-kenzie-richey" },
+    ],
+  },
+  {
+    id: "motion-state-records",
+    name: "Motion State Records",
+    primaryRole: "Beatmaker / Producer",
+    categories: ["Beatmakers & Producers", "Hip-Hop / R&B"],
+    city: "Providence",
+    locationLabel: "Providence, RI (by appointment)",
+    lat: 41.8195,
+    lng: -71.4290,
+    specialties: ["Hip-Hop", "R&B", "Independent Production", "Artist Projects"],
+    summary:
+      "Boutique Rhode Island independent record label and production house specializing in Hip-Hop and R&B.",
+    links: [
+      { label: "Website", url: "https://motionstaterecords.com/" },
+    ],
+  },
+  {
+    id: "rawhsounds",
+    name: "RawhSounds",
+    primaryRole: "Mixing & Mastering",
+    categories: ["Recording Studios", "Mixing & Mastering", "Hip-Hop / R&B"],
+    city: "Providence",
+    locationLabel: "Providence Metro, RI (by appointment)",
+    lat: 41.8415,
+    lng: -71.4015,
+    specialties: ["Gospel", "Christian Rap", "Vocal Recording", "Mixing & Mastering"],
+    summary:
+      "Rhode Island recording, mixing, and mastering engineer welcoming emerging artists and specializing in uplifting music, Christian Rap, Gospel bands, and choirs.",
+    links: [
+      { label: "SoundBetter", url: "https://soundbetter.com/profiles/23612-rawhsounds" },
+    ],
+  },
+  {
+    id: "reel-to-real-cranston",
+    name: "Reel To Real Recording Studio",
+    primaryRole: "Recording Studio",
+    categories: ["Recording Studios", "Live & Indie"],
+    city: "Cranston",
+    locationLabel: "90 Connecticut St, Cranston, RI",
+    lat: 41.7875,
+    lng: -71.4302,
+    specialties: ["Recording", "Rehearsal Space", "Vocals & Bands"],
+    summary:
+      "Established Cranston recording and rehearsal studio serving Rhode Island solo artists, vocalists, and bands.",
+    links: [
+      { label: "Yelp Listing", url: "https://www.yelp.com/biz/reel-to-real-recording-studio-cranston" },
+    ],
+  },
+];
