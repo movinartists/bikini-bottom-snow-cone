@@ -998,3 +998,55 @@ mobileClose?.addEventListener("click", () => toggleMobileDrawer(false));
 mobileDrawer?.addEventListener("click", (e) => {
   if (e.target === mobileDrawer) toggleMobileDrawer(false);
 });
+mobileDrawer?.querySelectorAll("a").forEach((a) => {
+  a.addEventListener("click", () => toggleMobileDrawer(false));
+});
+
+// Hash Router
+function updateActiveNav(route) {
+  document.querySelectorAll("[data-route]").forEach((a) => {
+    a.classList.toggle("active", a.dataset.route === route);
+  });
+}
+
+function router() {
+  const raw = window.location.hash || "#/";
+  const [pathPart, queryPart] = raw.replace(/^#/, "").split("?");
+  const params = new URLSearchParams(queryPart || "");
+  const path = pathPart || "/";
+
+  if (leafletMap && !path.startsWith("/map")) {
+    leafletMap.remove();
+    leafletMap = null;
+    markerMap.clear();
+  }
+
+  if (path === "/" || path === "") {
+    updateActiveNav("home");
+    renderHome();
+  } else if (path === "/roster") {
+    updateActiveNav("roster");
+    renderRoster();
+  } else if (path.startsWith("/artist/")) {
+    updateActiveNav("roster");
+    const slug = path.replace("/artist/", "").split("/")[0];
+    renderArtistPage(slug);
+  } else if (path === "/engine") {
+    updateActiveNav("engine");
+    renderEngine();
+  } else if (path === "/join") {
+    updateActiveNav("join");
+    renderJoin();
+  } else if (path === "/map") {
+    updateActiveNav("map");
+    renderMapPage(params.get("filter"));
+  } else {
+    updateActiveNav("home");
+    renderHome();
+  }
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+window.addEventListener("hashchange", router);
+router();
