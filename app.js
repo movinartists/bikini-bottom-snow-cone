@@ -1,6 +1,7 @@
-import { BEAT_TRACKS, beatPlayer } from "./audio.js";
+import { BEAT_TRACKS, beatEngine } from "./audio.js";
+import { COLLECTIVE_CONFIG, ARTISTS, RI_DIRECTORY } from "./data.js";
 
-const DATA = window.BBSC_DATA;
+const DATA = { config: COLLECTIVE_CONFIG, artists: ARTISTS, producers: RI_DIRECTORY };
 const appRoot = document.getElementById("app-root");
 
 const ARTIST_IMAGES = {
@@ -615,7 +616,7 @@ function updateCoverFlow() {
 function syncPlayButton() {
   const btn = document.getElementById("btn-play");
   if (!btn) return;
-  btn.innerHTML = beatPlayer.isPlaying ? "&#10074;&#10074;" : "&#9654;";
+  btn.innerHTML = beatEngine.getState().isPlaying ? "&#10074;&#10074;" : "&#9654;";
 }
 
 function startVizLoop() {
@@ -626,14 +627,14 @@ function startVizLoop() {
   function tick() {
     const bList = bars();
     const pEl = prog();
-    if (beatPlayer.isPlaying) {
-      const levels = beatPlayer.getVisualizerLevels ? beatPlayer.getVisualizerLevels(bList.length) : [];
+    if (beatEngine.getState().isPlaying) {
+      const levels = beatEngine.getVisualizerBars(bList.length);
       bList.forEach((b, i) => {
         const h = levels[i] ? Math.max(5, Math.min(24, levels[i] * 24)) : (6 + Math.sin(performance.now() * 0.012 + i * 1.1) * 9 + 9);
         b.style.height = `${h}px`;
       });
-      if (pEl && typeof beatPlayer.getProgress === "function") {
-        pEl.style.width = `${Math.min(100, beatPlayer.getProgress() * 100)}%`;
+      if (pEl && true) {
+        pEl.style.width = `${Math.min(100, (beatEngine.getState().progress * 100))}%`;
       }
     } else {
       bList.forEach((b, i) => {
@@ -660,33 +661,33 @@ function wireHomeInteractions() {
     card.addEventListener("click", () => {
       const idx = Number(card.getAttribute("data-cf-index"));
       if (idx === activeTrackIndex) {
-        beatPlayer.toggle(activeTrackIndex);
+        (beatEngine.getState().isPlaying && beatEngine.getState().trackIndex === activeTrackIndex ? beatEngine.pause() : beatEngine.play(activeTrackIndex));
         syncPlayButton();
       } else {
         activeTrackIndex = idx;
         updateCoverFlow();
-        if (beatPlayer.isPlaying) {
-          beatPlayer.play(activeTrackIndex);
+        if (beatEngine.getState().isPlaying) {
+          beatEngine.play(activeTrackIndex);
         }
       }
     });
   });
 
   document.getElementById("btn-play")?.addEventListener("click", () => {
-    beatPlayer.toggle(activeTrackIndex);
+    (beatEngine.getState().isPlaying && beatEngine.getState().trackIndex === activeTrackIndex ? beatEngine.pause() : beatEngine.play(activeTrackIndex));
     syncPlayButton();
   });
 
   document.getElementById("btn-prev")?.addEventListener("click", () => {
     activeTrackIndex = (activeTrackIndex - 1 + BEAT_TRACKS.length) % BEAT_TRACKS.length;
     updateCoverFlow();
-    if (beatPlayer.isPlaying) beatPlayer.play(activeTrackIndex);
+    if (beatEngine.getState().isPlaying) beatEngine.play(activeTrackIndex);
   });
 
   document.getElementById("btn-next")?.addEventListener("click", () => {
     activeTrackIndex = (activeTrackIndex + 1) % BEAT_TRACKS.length;
     updateCoverFlow();
-    if (beatPlayer.isPlaying) beatPlayer.play(activeTrackIndex);
+    if (beatEngine.getState().isPlaying) beatEngine.play(activeTrackIndex);
   });
 
   const stage = document.getElementById("coverflow-stage");
@@ -704,7 +705,7 @@ function wireHomeInteractions() {
       if (idx >= 0) {
         activeTrackIndex = idx;
         updateCoverFlow();
-        beatPlayer.play(activeTrackIndex);
+        beatEngine.play(activeTrackIndex);
         syncPlayButton();
         document.getElementById("sec-deck")?.scrollIntoView({ behavior: "smooth", block: "center" });
       }
@@ -845,8 +846,8 @@ function renderArtistPage(slug) {
 
   document.getElementById("epk-play-btn")?.addEventListener("click", (e) => {
     activeTrackIndex = trackIdx;
-    beatPlayer.toggle(activeTrackIndex);
-    e.currentTarget.innerHTML = beatPlayer.isPlaying ? "&#10074;&#10074; PAUSE PREVIEW" : "&#9654; PREVIEW BEAT";
+    (beatEngine.getState().isPlaying && beatEngine.getState().trackIndex === activeTrackIndex ? beatEngine.pause() : beatEngine.play(activeTrackIndex));
+    e.currentTarget.innerHTML = beatEngine.getState().isPlaying ? "&#10074;&#10074; PAUSE PREVIEW" : "&#9654; PREVIEW BEAT";
   });
 
   document.getElementById("epk-book-btn")?.addEventListener("click", () => {
