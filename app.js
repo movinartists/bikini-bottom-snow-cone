@@ -462,7 +462,7 @@ function initRiMap(producers) {
   function filterItems() {
     const q = (searchEl?.value || "").trim().toLowerCase();
     return producers.filter(p => {
-      const roleStr = String(p.role || p.type || "").toLowerCase();
+      const roleStr = [p.primaryRole, ...(p.categories || [])].join(" ").toLowerCase();
       const roleMatch =
         activeRole === "ALL" ||
         (activeRole === "Studio" && roleStr.includes("studio")) ||
@@ -470,7 +470,7 @@ function initRiMap(producers) {
         (activeRole === "Engineer" && (roleStr.includes("mix") || roleStr.includes("master") || roleStr.includes("engineer")));
       if (!roleMatch) return false;
       if (!q) return true;
-      const hay = [p.name, p.city, p.role, p.type, p.description, ...(p.genres || [])].join(" ").toLowerCase();
+      const hay = [p.name, p.city, p.locationLabel, p.primaryRole, p.summary, ...(p.categories || []), ...(p.specialties || [])].join(" ").toLowerCase();
       return hay.includes(q);
     });
   }
@@ -481,7 +481,7 @@ function initRiMap(producers) {
     const items = filterItems();
 
     items.forEach(p => {
-      const color = getPinColor(p.role || p.type);
+      const color = getPinColor(p.primaryRole);
       const icon = window.L.divIcon({
         className: "bbsc-pin-wrap",
         html: `<div class="custom-ri-pin" style="background:${color};color:${color};"></div>`,
@@ -493,8 +493,8 @@ function initRiMap(producers) {
       marker.bindPopup(`
         <div style="font-family:Inter,sans-serif;min-width:190px;">
           <strong style="font-size:0.95rem;color:#d4ff00;">${escapeHtml(p.name)}</strong><br/>
-          <span style="font-size:0.75rem;color:#00f0ff;">${escapeHtml(p.role || p.type)} &bull; ${escapeHtml(p.city)}, RI</span>
-          <p style="margin:6px 0 0;font-size:0.78rem;color:#eee;">${escapeHtml(p.description || "")}</p>
+          <span style="font-size:0.75rem;color:#00f0ff;">${escapeHtml(p.primaryRole)} &bull; ${escapeHtml(p.locationLabel || p.city + ", RI")}</span>
+          <p style="margin:6px 0 0;font-size:0.78rem;color:#eee;">${escapeHtml(p.summary || "")}</p>
         </div>
       `);
 
@@ -513,22 +513,19 @@ function initRiMap(producers) {
 
     listEl.innerHTML = items.map(p => {
       const pid = p.id || p.name;
-      const website = p.website || p.url || "";
-      const ig = p.instagram || "";
       return `
         <article class="producer-card ${activeId === pid ? "active" : ""}" data-pid="${escapeHtml(pid)}">
           <div class="producer-top">
             <h3 class="producer-name">${escapeHtml(p.name)}</h3>
-            <span class="producer-role-tag">${escapeHtml(p.role || p.type)}</span>
+            <span class="producer-role-tag">${escapeHtml(p.primaryRole || "Studio")}</span>
           </div>
-          <div class="producer-city">${escapeHtml(p.city)}, RI${p.address ? " &bull; " + escapeHtml(p.address) : ""}</div>
-          <p class="producer-desc">${escapeHtml(p.description || "")}</p>
+          <div class="producer-city">${escapeHtml(p.locationLabel || (p.city + ", RI"))}</div>
+          <p class="producer-desc">${escapeHtml(p.summary || "")}</p>
           <div class="producer-genres">
-            ${(p.genres || []).map(g => `<span class="genre-chip">${escapeHtml(g)}</span>`).join("")}
+            ${(p.specialties || []).map(g => `<span class="genre-chip">${escapeHtml(g)}</span>`).join("")}
           </div>
           <div class="producer-links">
-            ${website ? `<a href="${escapeHtml(website)}" target="_blank" rel="noopener">WEBSITE &nearr;</a>` : ""}
-            ${ig ? `<a href="${escapeHtml(ig.startsWith("http") ? ig : "https://instagram.com/" + ig.replace(/^@/, ""))}" target="_blank" rel="noopener">INSTAGRAM &nearr;</a>` : ""}
+            ${(p.links || []).map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label).toUpperCase()} &nearr;</a>`).join("")}
           </div>
         </article>
       `;
