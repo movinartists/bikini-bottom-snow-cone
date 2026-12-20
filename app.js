@@ -63,7 +63,7 @@ function heroPatchCrestSvg() {
     <svg class="crest-svg" viewBox="0 0 360 360" fill="none" role="img" aria-label="Bikini Bottom Snow Cone Stitched Patch Emblem">
       <defs>
         <path id="topArc" d="M 60,180 A 120,120 0 1,1 300,180" />
-        <path id="botArc" d="M 304,184 A 124,124 0 1,1 56,184" />
+        <path id="botArc" d="M 44,184 A 136,136 0 0,0 316,184" />
         <radialGradient id="crimsonCore" cx="50%" cy="45%" r="55%">
           <stop offset="0%" stop-color="#F05128" />
           <stop offset="70%" stop-color="#D9381E" />
@@ -998,55 +998,3 @@ mobileClose?.addEventListener("click", () => toggleMobileDrawer(false));
 mobileDrawer?.addEventListener("click", (e) => {
   if (e.target === mobileDrawer) toggleMobileDrawer(false);
 });
-mobileDrawer?.querySelectorAll("a").forEach((a) => {
-  a.addEventListener("click", () => toggleMobileDrawer(false));
-});
-
-// Hash Router
-function updateActiveNav(route) {
-  document.querySelectorAll("[data-route]").forEach((a) => {
-    a.classList.toggle("active", a.dataset.route === route);
-  });
-}
-
-function router() {
-  const raw = window.location.hash || "#/";
-  const [pathPart, queryPart] = raw.replace(/^#/, "").split("?");
-  const params = new URLSearchParams(queryPart || "");
-  const path = pathPart || "/";
-
-  if (leafletMap && !path.startsWith("/map")) {
-    leafletMap.remove();
-    leafletMap = null;
-    markerMap.clear();
-  }
-
-  if (path === "/" || path === "") {
-    updateActiveNav("home");
-    renderHome();
-  } else if (path === "/roster") {
-    updateActiveNav("roster");
-    renderRoster();
-  } else if (path.startsWith("/artist/")) {
-    updateActiveNav("roster");
-    const slug = path.replace("/artist/", "").split("/")[0];
-    renderArtistPage(slug);
-  } else if (path === "/engine") {
-    updateActiveNav("engine");
-    renderEngine();
-  } else if (path === "/join") {
-    updateActiveNav("join");
-    renderJoin();
-  } else if (path === "/map") {
-    updateActiveNav("map");
-    renderMapPage(params.get("filter"));
-  } else {
-    updateActiveNav("home");
-    renderHome();
-  }
-
-  window.scrollTo({ top: 0, behavior: "instant" });
-}
-
-window.addEventListener("hashchange", router);
-router();
