@@ -540,7 +540,7 @@ function updateCoverFlowLayout() {
 
     const abs = Math.abs(diff);
     const tx = diff * 252;
-    const tz = abs === 0 ? 90 : -110 * abs;
+    const tz = abs === 0 ? 120 : Math.max(0, 60 - abs * 30);
     const ry = diff * -28;
     const sc = abs === 0 ? 1.04 : Math.max(0.76, 1 - abs * 0.12);
     const op = abs > 2 ? 0 : Math.max(0.45, 1 - abs * 0.24);
