@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BIKINI BOTTOM SNOW CONE — Independent Artists. Shared Label Power. Rhode Island.</title>
-  <meta name="description" content="Bikini Bottom Snow Cone: an independent-first Rhode Island record label collective — plus a verified interactive map of RI producers, beatmakers, and recording studios." />
+  <meta name="description" content="Bikini Bottom Snow Cone: an independent-first Rhode Island record label collective with 3D audio drops, character-select roster, interactive label engine, and a verified map of 21 RI producers, beatmakers, and recording studios." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2309080B' stroke='%23F2E4C8' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%2309080B' stroke='%239A2FB5' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23D9381E'/%3E%3Ccircle cx='28' cy='32' r='2.5' fill='%231FB6AA'/%3E%3Ccircle cx='36' cy='32' r='2.5' fill='%231FB6AA'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#/" class="brand-lockup" aria-label="Bikini Bottom Snow Cone Home">
+  <header class="floating-header" id="site-header">
+    <div class="header-shell">
+      <a href="#/" class="brand-chip" aria-label="Bikini Bottom Snow Cone Home">
         <span class="mini-crest" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+          <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
             <circle cx="32" cy="32" r="30" fill="#09080B" stroke="#F2E4C8" stroke-width="2.5" stroke-dasharray="4 2.5"/>
             <circle cx="32" cy="32" r="24" fill="#09080B" stroke="#9A2FB5" stroke-width="3"/>
             <circle cx="32" cy="32" r="15" fill="#D9381E"/>
@@ -26,194 +26,170 @@
             <circle cx="35.5" cy="33" r="2.2" fill="#1FB6AA"/>
           </svg>
         </span>
-        <span class="brand-text">
-          <strong id="brand-name">BIKINI BOTTOM SNOW CONE</strong>
-          <small>INDEPENDENT COLLECTIVE · RHODE ISLAND</small>
+        <span class="brand-chip-text">
+          <strong>BBSC</strong>
+          <small>RI COLLECTIVE</small>
         </span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary">
-        <a href="#/" data-route="home">Home</a>
-        <a href="#/roster" data-route="roster">Roster</a>
-        <a href="#/engine" data-route="engine">Label Engine</a>
-        <a href="#/map" data-route="map" class="nav-pill-map">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          RI Producers Map
-        </a>
-        <a href="#/join" data-route="join" class="btn btn-sm btn-primary">Join</a>
+      <nav class="glass-pill-nav" aria-label="Primary">
+        <a href="#/" data-nav="home" class="pill-link is-active">Home</a>
+        <a href="#/roster" data-nav="roster" class="pill-link">Roster</a>
+        <a href="#/drops" data-nav="drops" class="pill-link">Drops</a>
+        <a href="#/engine" data-nav="engine" class="pill-link">Engine</a>
+        <a href="#/map" data-nav="map" class="pill-link">RI Map</a>
       </nav>
 
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-right-pills">
+        <button type="button" class="pill-cta pill-cta-ghost" id="open-join-btn">Join</button>
+        <a href="#/map" class="pill-cta pill-cta-gold">RI Map <span aria-hidden="true">↗</span></a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/roster" data-nav="roster">Independent Roster</a>
+      <a href="#/drops" data-nav="drops">3D Drops &amp; Beats</a>
+      <a href="#/engine" data-nav="engine">The Label Engine</a>
+      <a href="#/map" data-nav="map">RI Producers &amp; Studios Map (21)</a>
+      <button type="button" class="mobile-join-btn" id="mobile-join-btn">Join the Collective ↗</button>
     </div>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer-inner">
-      <div class="mobile-drawer-top">
-        <span class="drawer-label">BIKINI BOTTOM SNOW CONE</span>
-        <button class="icon-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
-      </div>
-      <nav class="mobile-nav">
-        <a href="#/" data-route="home">Home / Manifesto</a>
-        <a href="#/roster" data-route="roster">Independent Roster</a>
-        <a href="#/engine" data-route="engine">The Label Engine</a>
-        <a href="#/map" data-route="map">RI Producers &amp; Studios Map</a>
-        <a href="#/join" data-route="join">Join the Collective</a>
-      </nav>
-      <div class="drawer-foot">
-        <p>100% Independent Ownership.<br/>Shared Label Power in Rhode Island.</p>
-      </div>
-    </div>
-  </div>
-
   <main id="app-root" tabindex="-1"></main>
 
-  <footer class="site-footer" id="site-footer">
+  <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <div class="brand-lockup footer-brand">
+      <div class="footer-brand">
+        <div class="footer-lockup">
           <span class="mini-crest" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+            <svg viewBox="0 0 64 64" width="36" height="36" fill="none">
               <circle cx="32" cy="32" r="30" fill="#09080B" stroke="#F2E4C8" stroke-width="2.5" stroke-dasharray="4 2.5"/>
               <circle cx="32" cy="32" r="24" fill="#09080B" stroke="#9A2FB5" stroke-width="3"/>
               <circle cx="32" cy="32" r="15" fill="#D9381E"/>
-              <circle cx="28.5" cy="32" r="2.2" fill="#1FB6AA"/>
-              <circle cx="35.5" cy="32" r="2.2" fill="#1FB6AA"/>
+              <path d="M32 19 L36 27 L41 25 L37 33 L42 35 L32 45 L22 35 L27 33 L23 25 L28 27 Z" fill="#FFB81C"/>
+              <circle cx="28.5" cy="33" r="2.2" fill="#1FB6AA"/>
+              <circle cx="35.5" cy="33" r="2.2" fill="#1FB6AA"/>
             </svg>
           </span>
-          <span class="brand-text">
+          <div>
             <strong>BIKINI BOTTOM SNOW CONE</strong>
-            <small>INDEPENDENT COLLECTIVE · PROVIDENCE, RI</small>
-          </span>
+            <span>Independent Artists · Shared Label Power · Rhode Island</span>
+          </div>
         </div>
-        <p class="footer-note">Built for Rhode Island artists who want the reach, rollout, and studio access of a label without signing away their masters, name, or identity.</p>
+        <p class="footer-note">Built as a Movin' Artists initiative in Providence, RI. Every artist profile shown is clearly marked as an example template ready for real artists. All 21 Rhode Island producers, beatmakers, and studios on the map are real, verified local entries.</p>
       </div>
       <div class="footer-links">
-        <h4>Explore</h4>
-        <a href="#/">Manifesto</a>
-        <a href="#/roster">Independent Roster</a>
-        <a href="#/engine">The Label Engine</a>
-        <a href="#/map">RI Producers Map</a>
-        <a href="#/join">Join the Collective</a>
-      </div>
-      <div class="footer-links">
-        <h4>Rhode Island Network</h4>
-        <a href="#/map?filter=Beatmakers%20%26%20Producers">RI Beatmakers &amp; Producers</a>
-        <a href="#/map?filter=Recording%20Studios">RI Recording Studios</a>
-        <a href="#/map?filter=Mixing%20%26%20Mastering">Mixing &amp; Mastering</a>
-        <button class="link-btn" id="footer-submit-studio">Submit a Producer / Studio</button>
+        <div>
+          <h4>Navigate</h4>
+          <a href="#/">Home</a>
+          <a href="#/roster">Independent Roster</a>
+          <a href="#/drops">3D Drops &amp; Player</a>
+          <a href="#/engine">The Label Engine</a>
+          <a href="#/map">RI Producers Map (21)</a>
+        </div>
+        <div>
+          <h4>Get Involved</h4>
+          <button type="button" class="footer-text-btn" data-open-join>Apply as an Artist</button>
+          <button type="button" class="footer-text-btn" data-open-submit>Add Your RI Studio / Beats</button>
+          <a href="https://instagram.com/movinartistsmarket" target="_blank" rel="noopener noreferrer">@movinartistsmarket ↗</a>
+        </div>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>&copy; 2026 Bikini Bottom Snow Cone · Providence, Rhode Island</span>
-      <span>Every artist on this roster owns 100% of their masters.</span>
+      <span>© 2026 Bikini Bottom Snow Cone · Rhode Island</span>
+      <span>100% Artist-Owned Masters · Zero 360 Deals</span>
     </div>
   </footer>
 
-  <!-- Submit Producer / Studio Modal -->
-  <div class="modal-backdrop" id="submit-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
-    <div class="modal-card patch-frame">
-      <div class="modal-head">
-        <div>
-          <span class="eyebrow">RHODE ISLAND DIRECTORY</span>
-          <h3 id="submit-modal-title">Add a Producer, Beatmaker, or Studio</h3>
-        </div>
-        <button class="icon-close" id="close-submit-modal" aria-label="Close modal">&times;</button>
-      </div>
-      <p class="modal-sub">Are you a Rhode Island beatmaker, producer, engineer, or studio? Fill out your details below to generate a ready-to-send listing request for the map.</p>
-      <form id="studio-submit-form" class="modal-form">
+  <!-- Join Collective Modal -->
+  <div class="modal-backdrop" id="join-modal" hidden role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      <span class="hud-tag">[ COLLECTIVE INTAKE · 0% MASTERS TAKEN ]</span>
+      <h2 id="join-modal-title">Join Bikini Bottom Snow Cone</h2>
+      <p class="modal-sub">Keep 100% of your masters and your own standalone artist page while tapping into collective rollouts, visuals, showcases, and our 21-spot Rhode Island producer &amp; studio network.</p>
+      <form id="join-form" class="modal-form">
         <div class="form-row">
-          <label>Name / Studio Name
-            <input type="text" name="name" required placeholder="e.g. Elmwood Beat Lab" />
-          </label>
-          <label>City / Town in RI
-            <input type="text" name="city" required placeholder="e.g. Providence, RI" />
-          </label>
+          <label>Artist / Project Name <input type="text" name="artistName" required placeholder="e.g. Your Artist Name" /></label>
+          <label>City / Town in RI <input type="text" name="city" required placeholder="Providence, Pawtucket, Newport..." /></label>
         </div>
         <div class="form-row">
-          <label>Primary Role
-            <select name="role">
-              <option>Beatmaker / Producer</option>
-              <option>Recording Studio</option>
-              <option>Mixing &amp; Mastering</option>
-              <option>Full-Service Studio &amp; Production</option>
-            </select>
-          </label>
-          <label>Genres / Specialties
-            <input type="text" name="genres" required placeholder="e.g. Hip-Hop, R&amp;B, Boom-Bap, Vocals" />
-          </label>
+          <label>Primary Sound / Genre <input type="text" name="genre" required placeholder="Hip-Hop, R&amp;B, Indie, Afrobeats..." /></label>
+          <label>Instagram / Music Link <input type="text" name="link" required placeholder="@handle or link" /></label>
         </div>
-        <label>Public Website, Instagram, SoundBetter, or BeatStars Link
-          <input type="url" name="link" required placeholder="https://..." />
-        </label>
-        <label>Location Privacy
-          <select name="privacy">
-            <option value="City only (by appointment)">Show city/neighborhood pin only (by appointment)</option>
-            <option value="Public studio address">Show public studio street address</option>
-          </select>
+        <label>What do you want from the collective?
+          <textarea name="notes" rows="3" placeholder="Standalone EPK page, rollout push, producer intros, showcase bills..."></textarea>
         </label>
         <div class="modal-actions">
-          <button type="submit" class="btn btn-primary">Generate Listing Card</button>
-          <button type="button" class="btn btn-ghost" id="copy-template-btn">Copy Blank Template</button>
+          <button type="submit" class="btn-solid-gold">Generate Collective Pitch ↗</button>
+          <button type="button" class="btn-outline-cream" data-close-modal>Cancel</button>
         </div>
+        <div class="form-feedback" id="join-feedback" hidden></div>
       </form>
-      <div class="submit-preview" id="submit-preview" hidden>
-        <div class="preview-head">
-          <strong>Ready to Send</strong>
-          <button type="button" class="btn btn-xs btn-secondary" id="copy-generated-btn">Copy Details</button>
+    </div>
+  </div>
+
+  <!-- Submit Producer / Studio Modal -->
+  <div class="modal-backdrop" id="submit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      <span class="hud-tag">[ RI DIRECTORY SUBMISSION ]</span>
+      <h2 id="submit-modal-title">Add a Rhode Island Producer, Beatmaker, or Studio</h2>
+      <p class="modal-sub">Know a Rhode Island beatmaker, engineer, or recording room that belongs on the map? Drop the details below to add them to the review queue.</p>
+      <form id="submit-form" class="modal-form">
+        <div class="form-row">
+          <label>Producer / Studio Name <input type="text" name="name" required placeholder="e.g. 401 Sound Lab" /></label>
+          <label>Role
+            <select name="role">
+              <option value="Beatmaker / Producer">Beatmaker / Producer</option>
+              <option value="Recording Studio">Recording Studio</option>
+              <option value="Mixing &amp; Mastering">Mixing &amp; Mastering</option>
+            </select>
+          </label>
         </div>
-        <pre id="submit-preview-text"></pre>
-        <p class="preview-hint">Send this to <strong>@movinartistsmarket</strong> on Instagram or via email to get pinned on the Rhode Island map.</p>
-      </div>
+        <div class="form-row">
+          <label>RI City / Town <input type="text" name="city" required placeholder="Providence, Cranston, Warwick..." /></label>
+          <label>Website or IG Link <input type="text" name="url" required placeholder="https:// or @handle" /></label>
+        </div>
+        <label>Specialties &amp; Notes
+          <textarea name="notes" rows="3" placeholder="Genres, vocal booth, beat packs, mixing/mastering..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn-solid-gold">Queue for RI Map ↗</button>
+          <button type="button" class="btn-outline-cream" data-close-modal>Cancel</button>
+        </div>
+        <div class="form-feedback" id="submit-feedback" hidden></div>
+      </form>
     </div>
   </div>
 
   <!-- Artist Booking Modal -->
-  <div class="modal-backdrop" id="booking-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
-    <div class="modal-card patch-frame">
-      <div class="modal-head">
-        <div>
-          <span class="eyebrow">DIRECT INDEPENDENT INQUIRY</span>
-          <h3 id="booking-modal-title">Book / Contact Artist</h3>
-        </div>
-        <button class="icon-close" id="close-booking-modal" aria-label="Close modal">&times;</button>
-      </div>
-      <p class="modal-sub" id="booking-modal-sub">Messages go directly to the independent artist — zero label middlemen.</p>
+  <div class="modal-backdrop" id="booking-modal" hidden role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      <span class="hud-tag">[ DIRECT INDEPENDENT BOOKING ]</span>
+      <h2 id="booking-modal-title">Book Artist</h2>
+      <p class="modal-sub" id="booking-modal-sub">Direct booking inquiry — no label middleman.</p>
       <form id="booking-form" class="modal-form">
         <div class="form-row">
-          <label>Your Name / Venue / Brand
-            <input type="text" name="sender" required placeholder="Your name or venue" />
-          </label>
-          <label>Inquiry Type
-            <select name="kind">
-              <option>Live Show / Booking</option>
-              <option>Feature / Collaboration</option>
-              <option>Press / Interview</option>
-              <option>Sync / Licensing</option>
-            </select>
-          </label>
+          <label>Your Name / Venue <input type="text" name="sender" required placeholder="Venue, promoter, or collaborator" /></label>
+          <label>Email or IG <input type="text" name="contact" required placeholder="you@domain.com or @handle" /></label>
         </div>
-        <label>Details (Date, Budget, Concept)
-          <textarea name="details" rows="3" required placeholder="Share event date, location, or project vibe..."></textarea>
+        <label>Show Date / Feature Details
+          <textarea name="details" rows="3" required placeholder="Date, city, budget, or session details..."></textarea>
         </label>
         <div class="modal-actions">
-          <button type="submit" class="btn btn-primary">Prepare Direct Message</button>
+          <button type="submit" class="btn-solid-gold">Draft Direct Inquiry ↗</button>
+          <button type="button" class="btn-outline-cream" data-close-modal>Cancel</button>
         </div>
+        <div class="form-feedback" id="booking-feedback" hidden></div>
       </form>
-      <div class="submit-preview" id="booking-preview" hidden>
-        <div class="preview-head">
-          <strong>Direct Pitch Ready</strong>
-          <button type="button" class="btn btn-xs btn-secondary" id="copy-booking-btn">Copy Pitch</button>
-        </div>
-        <pre id="booking-preview-text"></pre>
-        <p class="preview-hint">Note: This is an Example Artist profile. Once real roster artists are added in <code>data.js</code>, this connects straight to their booking email or IG.</p>
-      </div>
     </div>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script type="module" src="app.js"></script>
