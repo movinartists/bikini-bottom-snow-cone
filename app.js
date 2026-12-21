@@ -123,7 +123,7 @@ function renderHome() {
         <div>
           <div class="hero-kicker-row">
             <span class="hero-issue-tag">ISSUE 01 // PROVIDENCE · RI</span>
-            <span class="hero-coords">41.8240° N, 71.4128° W · MOVIN' ARTISTS</span>
+            <span class="hero-coords">41.8240° N, 71.4128° W · PROVIDENCE, RI</span>
           </div>
           <h1 class="hero-title">
             INDEPENDENT ARTISTS.
@@ -367,7 +367,7 @@ function renderHome() {
           <div class="engine-card reveal-up">
             <span class="engine-num">03 // VISUALS</span>
             <h3>SHOWCASES &amp; MERCH</h3>
-            <p>Pool resources for live sets, pop-up merch drops, editorial shoots, and Movin' Artists Market showcases across Rhode Island.</p>
+            <p>Pool resources for live sets, pop-up merch drops, editorial shoots, and independent live showcases across Rhode Island.</p>
           </div>
           <div class="engine-card reveal-up">
             <span class="engine-num">04 // NETWORK</span>

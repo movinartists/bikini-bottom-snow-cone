@@ -10,7 +10,7 @@ export const COLLECTIVE_CONFIG = {
   tagline: "100% Independent Ownership. Shared Label Power.",
   subtagline:
     "Every artist stands as their own brand, owns their masters, and runs their own lane — while tapping into collective rollout, Rhode Island studio access, cross-promotion, and live showcases.",
-  instagramHandle: "@movinartistsmarket",
+  instagramHandle: "@bikinibottomsnowcone",
   email: "booking@bikinibottomsnowcone.com",
 };
 
@@ -43,7 +43,7 @@ export const ARTISTS = [
     ],
     credits: [
       "Vocal Tracking & Mix: Providence / Pawtucket RI Sessions",
-      "Creative Direction: Independent / Movin' Artists Visuals",
+      "Creative Direction: Independent / BBSC Visuals",
       "Publishing: 100% Soraia Vance",
     ],
     socials: [
@@ -212,7 +212,7 @@ export const LABEL_ENGINE_PILLARS = [
   {
     number: "04",
     title: "Visuals, Flyers & Showcases",
-    desc: "Tap into Movin' Artists' local visual ecosystem: show flyers, cover-art direction, live-painting pop-ups, and multi-artist Rhode Island showcase bills.",
+    desc: "Tap into the collective's visual ecosystem: show flyers, cover-art direction, pop-up art activations, and multi-artist Rhode Island showcase bills.",
     tags: ["Show Flyers", "Live Showcases", "Local Venues"],
   },
   {
