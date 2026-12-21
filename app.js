@@ -925,9 +925,71 @@ function closeAllModals() {
   document.querySelectorAll(".modal-backdrop").forEach(m => { m.hidden = true; });
 }
 
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/Paranigmah@gmail.com";
+
+async function postFormToInbox(formEl, feedbackEl, subject, successMessage) {
+  const submitBtn = formEl.querySelector('button[type="submit"]');
+  const originalLabel = submitBtn ? submitBtn.textContent : "";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "SENDING...";
+  }
+  if (feedbackEl) {
+    feedbackEl.hidden = false;
+    feedbackEl.textContent = "Sending your info...";
+  }
+
+  const fd = new FormData(formEl);
+  const payload = {
+    _subject: subject,
+    _template: "table",
+    _captcha: "false",
+  };
+  for (const [k, v] of fd.entries()) {
+    payload[k] = String(v).trim();
+  }
+
+  try {
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (feedbackEl) {
+      feedbackEl.hidden = false;
+      feedbackEl.textContent = successMessage;
+    }
+    formEl.reset();
+  } catch (err) {
+    if (feedbackEl) {
+      feedbackEl.hidden = false;
+      feedbackEl.textContent = "Could not send right now—please try again in a moment or email Paranigmah@gmail.com directly.";
+    }
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  }
+}
+
 function initGlobalEvents() {
+  document.getElementById("open-join-btn")?.addEventListener("click", () => openModal("join-modal"));
+  document.getElementById("mobile-join-btn")?.addEventListener("click", () => {
+    const drawer = document.getElementById("mobile-drawer");
+    if (drawer) drawer.hidden = true;
+    openModal("join-modal");
+  });
   document.getElementById("open-submit-btn")?.addEventListener("click", () => openModal("submit-modal"));
-  document.getElementById("mobile-submit-btn")?.addEventListener("click", () => openModal("submit-modal"));
+  document.getElementById("mobile-submit-btn")?.addEventListener("click", () => {
+    const drawer = document.getElementById("mobile-drawer");
+    if (drawer) drawer.hidden = true;
+    openModal("submit-modal");
+  });
 
   document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
     const drawer = document.getElementById("mobile-drawer");
@@ -944,24 +1006,34 @@ function initGlobalEvents() {
     });
   });
 
+  document.getElementById("join-collective-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    postFormToInbox(
+      e.target,
+      document.getElementById("join-feedback"),
+      "[Bikini Bottom Snow Cone] New Artist Signup",
+      "Sent! We received your signup and will reach out soon."
+    );
+  });
+
   document.getElementById("submit-producer-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const fb = document.getElementById("submit-feedback");
-    if (fb) {
-      fb.hidden = false;
-      fb.textContent = "Received! Your Rhode Island studio/producer submission is queued for verification on the 401 Map.";
-    }
-    e.target.reset();
+    postFormToInbox(
+      e.target,
+      document.getElementById("submit-feedback"),
+      "[Bikini Bottom Snow Cone] New RI Producer / Studio Submission",
+      "Sent! Your Rhode Island producer/studio info was delivered for review on the 401 Map."
+    );
   });
 
   document.getElementById("booking-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const fb = document.getElementById("booking-feedback");
-    if (fb) {
-      fb.hidden = false;
-      fb.textContent = "Direct booking inquiry logged! (Example Artist demo — swap in real artist contact email when live.)";
-    }
-    e.target.reset();
+    postFormToInbox(
+      e.target,
+      document.getElementById("booking-feedback"),
+      "[Bikini Bottom Snow Cone] New Artist Booking Inquiry",
+      "Sent! Your booking inquiry was delivered directly."
+    );
   });
 
   window.addEventListener("hashchange", handleRoute);

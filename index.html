@@ -39,7 +39,8 @@
       </nav>
 
       <div class="header-actions">
-        <button id="open-submit-btn" class="cta-signal-btn" type="button">SUBMIT RI STUDIO &rarr;</button>
+        <button id="open-join-btn" class="cta-signal-btn" type="button">JOIN / SIGN UP &rarr;</button>
+        <button id="open-submit-btn" class="btn-ghost" type="button" style="padding:8px 12px;font-size:11px;">+ RI STUDIO</button>
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -52,7 +53,8 @@
       <a href="#/deck" class="drawer-link" data-nav="deck">03 / 3D BEAT DECK</a>
       <a href="#/engine" class="drawer-link" data-nav="engine">04 / LABEL ENGINE</a>
       <a href="#/map" class="drawer-link" data-nav="map">05 / RI PRODUCER MAP (21)</a>
-      <button id="mobile-submit-btn" class="cta-signal-btn drawer-cta" type="button">SUBMIT RI STUDIO &rarr;</button>
+      <button id="mobile-join-btn" class="cta-signal-btn drawer-cta" type="button">JOIN / SIGN UP &rarr;</button>
+      <button id="mobile-submit-btn" class="btn-ghost drawer-cta" type="button" style="margin-top:8px;">+ SUBMIT RI STUDIO</button>
     </div>
   </header>
 
@@ -156,6 +158,49 @@
           <button type="submit" class="cta-signal-btn">SEND DIRECT INQUIRY &rarr;</button>
         </div>
         <p id="booking-feedback" class="form-feedback" hidden></p>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Independent Artist Signup / Join Collective Modal -->
+  <div id="join-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">INDEPENDENT ARTIST SIGNUP // 100% MASTERS YOURS</span>
+          <h2 id="join-modal-title">JOIN BIKINI BOTTOM SNOW CONE</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <form id="join-collective-form" class="modal-form">
+        <div class="form-row">
+          <label>Artist / Project Name <input type="text" name="artist_name" required placeholder="Your artist or band name" /></label>
+          <label>Email <input type="email" name="email" required placeholder="you@email.com" /></label>
+        </div>
+        <div class="form-row">
+          <label>City / State <input type="text" name="location" required placeholder="Providence, RI..." /></label>
+          <label>Genre / Sound <input type="text" name="genre" required placeholder="Hip-Hop, R&B, Indie, Electronic..." /></label>
+        </div>
+        <div class="form-row">
+          <label>Music / Social Link <input type="text" name="links" required placeholder="Spotify, SoundCloud, IG, or Linktree" /></label>
+          <label>Role
+            <select name="role">
+              <option value="Independent Artist / Vocalist">Independent Artist / Vocalist</option>
+              <option value="Producer / Beatmaker">Producer / Beatmaker</option>
+              <option value="Band / Duo">Band / Duo</option>
+              <option value="Visual / Creative Collaborator">Visual / Creative Collaborator</option>
+            </select>
+          </label>
+        </div>
+        <label>What do you want from the collective? (rollout, studio sessions, standalone page, showcases)
+          <textarea name="notes" rows="3" required placeholder="Tell us about your upcoming drop or goals..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close-modal>CANCEL</button>
+          <button type="submit" class="cta-signal-btn">SEND SIGNUP &rarr;</button>
+        </div>
+        <p id="join-feedback" class="form-feedback" hidden></p>
       </form>
     </div>
   </div>
