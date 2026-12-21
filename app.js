@@ -132,8 +132,8 @@ function renderHome() {
         </div>
         <div class="hero-meta-col">
           <div class="hero-exhibition-specs">
-            (MODEL) <span>INDEPENDENT-FIRST COLLECTIVE</span><br />
-            (DIRECTORY) <span>21 VERIFIED RI PRODUCERS, BEATMAKERS &amp; STUDIOS</span>
+            (WHAT YOU GET) <span>FREE STANDALONE ARTIST PAGE &bull; DIRECT BOOKING (0% CUT) &bull; 21 VERIFIED RI STUDIOS</span><br />
+            (DEAL) <span>YOU KEEP 100% OF YOUR MASTERS &amp; STAY INDEPENDENT</span>
           </div>
           <div class="hero-cta-row">
             <button type="button" class="cta-signal-btn solid" data-open-join>JOIN AS AN ARTIST &rarr;</button>

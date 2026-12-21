@@ -170,37 +170,24 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <span class="modal-kicker">INDEPENDENT ARTIST SIGNUP // 100% MASTERS YOURS</span>
-          <h2 id="join-modal-title">JOIN BIKINI BOTTOM SNOW CONE</h2>
+          <span class="modal-kicker">FREE TO JOIN // 100% MASTERS YOURS // 0% CUT</span>
+          <h2 id="join-modal-title">JOIN AS AN ARTIST</h2>
         </div>
         <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
       </div>
+      <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#d6d9e0;">
+        <strong>What you get:</strong> your own standalone artist page, direct booking with 0% label cut, and connections to 21 verified Rhode Island producers &amp; studios. Takes 20 seconds.
+      </p>
       <form id="join-collective-form" class="modal-form">
-        <div class="form-row">
-          <label>Artist / Project Name <input type="text" name="artist_name" required placeholder="Your artist or band name" /></label>
-          <label>Email <input type="email" name="email" required placeholder="you@email.com" /></label>
-        </div>
-        <div class="form-row">
-          <label>City / State <input type="text" name="location" required placeholder="Providence, RI..." /></label>
-          <label>Genre / Sound <input type="text" name="genre" required placeholder="Hip-Hop, R&B, Indie, Electronic..." /></label>
-        </div>
-        <div class="form-row">
-          <label>Music / Social Link <input type="text" name="links" required placeholder="Spotify, SoundCloud, IG, or Linktree" /></label>
-          <label>Role
-            <select name="role">
-              <option value="Independent Artist / Vocalist">Independent Artist / Vocalist</option>
-              <option value="Producer / Beatmaker">Producer / Beatmaker</option>
-              <option value="Band / Duo">Band / Duo</option>
-              <option value="Visual / Creative Collaborator">Visual / Creative Collaborator</option>
-            </select>
-          </label>
-        </div>
-        <label>What do you want from the collective? (rollout, studio sessions, standalone page, showcases)
-          <textarea name="notes" rows="3" required placeholder="Tell us about your upcoming drop or goals..."></textarea>
+        <label>Artist / Project Name <input type="text" name="artist_name" required placeholder="Your artist or band name" /></label>
+        <label>Email or Instagram Handle <input type="text" name="contact" required placeholder="you@email.com or @yourhandle" /></label>
+        <label>Music Link <input type="text" name="music_link" required placeholder="Spotify, SoundCloud, Apple Music, or YouTube" /></label>
+        <label>Anything else? (optional)
+          <input type="text" name="notes" placeholder="Genre, RI city, or upcoming release..." />
         </label>
         <div class="modal-actions">
           <button type="button" class="btn-ghost" data-close-modal>CANCEL</button>
-          <button type="submit" class="cta-signal-btn">SEND SIGNUP &rarr;</button>
+          <button type="submit" class="cta-signal-btn">JOIN FREE &rarr;</button>
         </div>
         <p id="join-feedback" class="form-feedback" hidden></p>
       </form>
