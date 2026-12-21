@@ -2030,8 +2030,13 @@ button {
 
 @media (max-width: 860px) {
   .main-nav,
-  .header-actions .cta-signal-btn {
+  .header-secondary-btn {
     display: none;
+  }
+  .header-actions .cta-signal-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+    white-space: nowrap;
   }
   .mobile-menu-btn {
     display: inline-flex;

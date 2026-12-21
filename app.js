@@ -136,8 +136,10 @@ function renderHome() {
             (DIRECTORY) <span>21 VERIFIED RI PRODUCERS, BEATMAKERS &amp; STUDIOS</span>
           </div>
           <div class="hero-cta-row">
-            <a href="#/map" class="cta-signal-btn solid">OPEN RI PRODUCER MAP &rarr;</a>
-            <button type="button" class="btn-ghost" data-scroll-target="#sec-deck">&#9654; PLAY 3D BEAT DECK</button>
+            <button type="button" class="cta-signal-btn solid" data-open-join>JOIN AS AN ARTIST &rarr;</button>
+            <button type="button" class="cta-signal-btn" data-open-book>BOOK AN ARTIST &rarr;</button>
+            <a href="#/map" class="btn-ghost">RI PRODUCER MAP (21) &rarr;</a>
+            <button type="button" class="btn-ghost" data-scroll-target="#sec-deck">&#9654; 3D BEAT DECK</button>
           </div>
         </div>
       </div>
@@ -978,11 +980,29 @@ async function postFormToInbox(formEl, feedbackEl, subject, successMessage) {
 }
 
 function initGlobalEvents() {
+  const openGeneralBooking = () => {
+    const inp = document.getElementById("booking-artist-input");
+    const title = document.getElementById("booking-modal-title");
+    if (inp) inp.value = "";
+    if (title) title.textContent = "BOOK AN ARTIST";
+    openModal("booking-modal");
+  };
+
   document.getElementById("open-join-btn")?.addEventListener("click", () => openModal("join-modal"));
   document.getElementById("mobile-join-btn")?.addEventListener("click", () => {
     const drawer = document.getElementById("mobile-drawer");
     if (drawer) drawer.hidden = true;
     openModal("join-modal");
+  });
+  document.getElementById("open-book-btn")?.addEventListener("click", openGeneralBooking);
+  document.getElementById("mobile-book-btn")?.addEventListener("click", () => {
+    const drawer = document.getElementById("mobile-drawer");
+    if (drawer) drawer.hidden = true;
+    openGeneralBooking();
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-join]")) openModal("join-modal");
+    if (e.target.closest("[data-open-book]")) openGeneralBooking();
   });
   document.getElementById("open-submit-btn")?.addEventListener("click", () => openModal("submit-modal"));
   document.getElementById("mobile-submit-btn")?.addEventListener("click", () => {

@@ -39,8 +39,9 @@
       </nav>
 
       <div class="header-actions">
-        <button id="open-join-btn" class="cta-signal-btn" type="button">JOIN / SIGN UP &rarr;</button>
-        <button id="open-submit-btn" class="btn-ghost" type="button" style="padding:8px 12px;font-size:11px;">+ RI STUDIO</button>
+        <button id="open-join-btn" class="cta-signal-btn" type="button">JOIN AS ARTIST &rarr;</button>
+        <button id="open-book-btn" class="btn-ghost header-secondary-btn" type="button" style="padding:8px 12px;font-size:11px;">BOOK ARTIST</button>
+        <button id="open-submit-btn" class="btn-ghost header-secondary-btn" type="button" style="padding:8px 12px;font-size:11px;">+ RI STUDIO</button>
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -53,7 +54,8 @@
       <a href="#/deck" class="drawer-link" data-nav="deck">03 / 3D BEAT DECK</a>
       <a href="#/engine" class="drawer-link" data-nav="engine">04 / LABEL ENGINE</a>
       <a href="#/map" class="drawer-link" data-nav="map">05 / RI PRODUCER MAP (21)</a>
-      <button id="mobile-join-btn" class="cta-signal-btn drawer-cta" type="button">JOIN / SIGN UP &rarr;</button>
+      <button id="mobile-join-btn" class="cta-signal-btn drawer-cta" type="button">JOIN AS AN ARTIST &rarr;</button>
+      <button id="mobile-book-btn" class="btn-ghost drawer-cta" type="button" style="margin-top:8px;">BOOK AN ARTIST &rarr;</button>
       <button id="mobile-submit-btn" class="btn-ghost drawer-cta" type="button" style="margin-top:8px;">+ SUBMIT RI STUDIO</button>
     </div>
   </header>
@@ -134,7 +136,7 @@
         <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
       </div>
       <form id="booking-form" class="modal-form">
-        <input type="hidden" name="artist" id="booking-artist-input" />
+        <label>Artist / Act to Book <input type="text" name="artist" id="booking-artist-input" placeholder="Artist name (or General Roster Inquiry)" /></label>
         <div class="form-row">
           <label>Your Name / Venue <input type="text" name="sender" required placeholder="Your name or venue" /></label>
           <label>Email <input type="email" name="email" required placeholder="you@domain.com" /></label>
